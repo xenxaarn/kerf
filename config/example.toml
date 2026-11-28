@@ -1,0 +1,38 @@
+# Kerf startup config. Copy to ~/.config/kerf/config.toml, or use --config.
+# Each terminal is an argv array; no shell expansion/interpolation is performed.
+# Kerf tries the next entry if spawning fails, not if a spawned program later exits.
+terminals = [["foot"], ["alacritty"], ["weston-terminal"]]
+
+# Linear RGBA, each channel 0..1; alpha must be 1.
+background = [0.045, 0.055, 0.07, 1.0]
+
+[placement]
+origin = [32, 32]
+step = 28
+wrap_after = 12
+
+# Bindings are optional: omit them to keep all defaults, or start by saving
+# `kerf --print-default-config` to a NEW file and editing the complete list.
+# An explicit array replaces every default binding and must contain exit.
+# Modifiers: Super, Shift, Ctrl, Alt (exact match); keys: XKB keysym names.
+# Actions: terminal, close, exit, reload, focus_next, maximize, fullscreen,
+#          { workspace = N }, { send_to_workspace = N } (N is 1..9).
+# Example overrides (uncomment ALL desired entries together):
+# [[bindings]]
+# key = "Super+Return"
+# action = "terminal"
+# [[bindings]]
+# key = "Super+q"
+# action = "close"
+# [[bindings]]
+# key = "Super+Shift+r"
+# action = "reload"
+# [[bindings]]
+# key = "Super+Shift+e"
+# action = "exit"
+# [[bindings]]
+# key = "Super+2"
+# action = { workspace = 2 }
+# [[bindings]]
+# key = "Super+Shift+2"
+# action = { send_to_workspace = 2 }

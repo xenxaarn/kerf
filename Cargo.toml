@@ -1,0 +1,35 @@
+[package]
+name = "kerf"
+publish = false
+edition = "2021"
+license = "MIT"
+description = "A floating Wayland compositor built with Smithay"
+
+[features]
+default = []
+xwayland = ["smithay/xwayland"]
+# Opt-in hardware prerequisites; the default nested build stays lightweight.
+udev = [
+    "smithay/backend_udev",
+    "smithay/backend_session_libseat",
+    "smithay/backend_drm",
+    "smithay/backend_gbm",
+    "smithay/backend_libinput",
+]
+
+[dependencies]
+smithay = { version = "=0.7.0", default-features = false, features = ["backend_winit", "renderer_gl", "wayland_frontend", "desktop"] }
+calloop = "0.14"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+xkbcommon = "0.8"
+clap = { version = "4", features = ["derive"] }
+
+[patch.crates-io]
+# Tested renderer-math migration; provenance and patch scope: vendor/README.md.
+smithay = { path = "vendor/smithay" }
